@@ -72,7 +72,7 @@ class LandingPage extends StatelessWidget {
                                     
                                     onPressed: () {
                                         // Navigate to Login → Home
-                                        Navigator.push(
+                                        Navigator.pushReplacement(
                                             context,
                                             MaterialPageRoute(builder: (context) => const HomePage()),
                                         );
