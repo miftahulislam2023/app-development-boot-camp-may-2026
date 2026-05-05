@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:mexpense/pages/home_page.dart';
+import 'package:mexpense/page_navigator.dart';
 
 class LandingPage extends StatelessWidget {
     const LandingPage({super.key});
@@ -75,7 +75,7 @@ class LandingPage extends StatelessWidget {
                                         // Navigate to Login → Home
                                         Navigator.pushReplacement(
                                             context,
-                                            MaterialPageRoute(builder: (context) => const HomePage()),
+                                            MaterialPageRoute(builder: (context) => const PageNavigator()),
                                         );
                                     },
                                     
