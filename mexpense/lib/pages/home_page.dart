@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:mexpense/addExpense/add_expense_sheet.dart';
+import 'package:mexpense/expenceCategory/has_expense.dart';
+import 'package:mexpense/expenceCategory/no_expense_design.dart';
 import 'package:mexpense/expenceCategory/category_item_tile.dart';
 
 class HomePage extends StatelessWidget {
@@ -6,6 +9,8 @@ class HomePage extends StatelessWidget {
 
     @override
     Widget build(BuildContext context) {
+        final List expenses = [1,2,3,];
+
         return Scaffold(
             backgroundColor: Colors.white,
             
@@ -129,32 +134,7 @@ class HomePage extends StatelessWidget {
 
                         // Empty State (No Expenses Yet)
                         Expanded(
-                            child: Center(
-                                child: Column(
-                                    mainAxisAlignment: MainAxisAlignment.center,
-                                    children: [
-                                        Image.asset('assets/images/logo/no_expense_logo.png', width: 120, height: 120),
-
-                                        const SizedBox(height: 20),
-                                        
-                                        const Text(
-                                            "No Expenses Yet!",
-                                            style: TextStyle(
-                                                fontSize: 18,
-                                                fontWeight: FontWeight.bold,
-                                            ),
-                                        ),
-                                        
-                                        const SizedBox(height: 8),
-                                        
-                                        const Text(
-                                            "Tap the + button to add\nyour first expense.",
-                                            textAlign: TextAlign.center,
-                                            style: TextStyle(color: Colors.grey),
-                                        ),
-                                    ],
-                                ),
-                            ),
+                            child: expenses.isEmpty ? NoExpense() : HasExpense(),
                         ),
                     ],
                 ),
@@ -163,10 +143,27 @@ class HomePage extends StatelessWidget {
             // Floating Add Button
             floatingActionButton: FloatingActionButton(
                 backgroundColor: const Color(0xFF6A5AE0),
-                onPressed: () {},
+                onPressed: () {
+                    _showAddExpenseSheet(context);
+                },
                 shape: const CircleBorder(),
                 child: const Icon(Icons.add, color: Colors.white),
             ),
+        );
+    }
+
+    void _showAddExpenseSheet(BuildContext context) {
+        showModalBottomSheet(
+            context: context,
+            isScrollControlled: true, // Allows the sheet to be full height
+            backgroundColor: Colors.transparent,
+            shape: const RoundedRectangleBorder(
+                borderRadius: BorderRadius.only(
+                    topLeft: Radius.circular(20),
+                    topRight: Radius.circular(20),
+                ),
+            ),
+            builder: (context) => AddExpenseSheet(),
         );
     }
 }
