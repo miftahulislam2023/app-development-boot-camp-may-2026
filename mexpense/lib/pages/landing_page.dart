@@ -57,6 +57,7 @@ class LandingPage extends StatelessWidget {
 
                         const SizedBox(height: 60),
 
+                        // Get Started Button
                         Padding(
                             padding: const EdgeInsets.symmetric(horizontal: 40),
                             child: SizedBox(
