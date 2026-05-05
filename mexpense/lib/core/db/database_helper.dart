@@ -6,7 +6,13 @@ class DatabaseHelper {
   factory DatabaseHelper() => _instance;
 
   final String _dbName = "mexpense.db";
-  final String _financeTableName = "finance";
+  final String _transactionsTableName = "transactions";
+  final String _idColName = "id";
+  final String _typeColName = "type";
+  final String _amountColName = "amount";
+  final String _categoryColName = "category";
+  final String _dateColName = "date";
+  final String _noteColName = "note";
 
   DatabaseHelper._internal();
 
@@ -34,13 +40,13 @@ class DatabaseHelper {
   Future<void> _onCreate(Database db, int version) async{
     await db.execute(
     '''
-    CREATE TABLE $_financeTableName(
-    id TEXT PRIMARY KEY,
-    type TEXT NOT NULL,
-    amount REAL NOT NULL,
-    category TEXT NOT NULL,
-    date TEXT NOT NULL,
-    note TEXT
+    CREATE TABLE $_transactionsTableName(
+    $_idColName TEXT PRIMARY KEY,
+    $_typeColName TEXT NOT NULL,
+    $_amountColName REAL NOT NULL,
+    $_categoryColName TEXT NOT NULL,
+    $_dateColName TEXT NOT NULL,
+    $_noteColName TEXT
     )
     '''
     );
@@ -49,7 +55,7 @@ class DatabaseHelper {
   //clear db for testing
   Future<void> clearDatabase() async{
     final db = await database;
-    await db.delete(_financeTableName);
+    await db.delete(_transactionsTableName);
   }
 
   //close db

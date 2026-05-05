@@ -27,7 +27,7 @@ class TransactionModel extends Transaction{
         'type': type,
         'amount': amount,
         'category': category,
-        'date': date,
+        'date': date.toIso8601String(),
         'note': note,
       };
     }
