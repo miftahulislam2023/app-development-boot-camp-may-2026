@@ -5,7 +5,10 @@ import { useDatabase } from '../../context/DatabaseContext';
 import { useBudgetStatus } from '../../hooks/useBudgetStatus';
 import { BudgetCard } from '../../components/BudgetCard';
 
-const CATEGORIES = ['Food & Drinks', 'Transport', 'Shopping', 'Entertainment', 'Others'];
+const CATEGORIES = [
+  'Food & Drinks', 'Transport', 'Shopping', 'Entertainment',
+  'Health', 'Electronics', 'Housing', 'Others',
+];
 
 /**
  * Screen: Budget (Container)
@@ -20,14 +23,18 @@ export default function Budget() {
   const [editingCategory, setEditingCategory] = useState<string | null>(null);
   const [editValue, setEditValue] = useState('');
 
-  const handleEditStart = (category: string) => {
+  const handleEditStart = (category: string, currentLimit: number) => {
     setEditingCategory(category);
-    setEditValue('');
+    setEditValue(currentLimit > 0 ? currentLimit.toString() : '');
   };
 
   const handleEditConfirm = async (category: string) => {
-    if (!editValue) return;
-    await updateBudget({ category, amount: parseFloat(editValue), period: 'monthly' });
+    const amount = parseFloat(editValue);
+    await updateBudget({ 
+      category, 
+      amount: isNaN(amount) ? 0 : amount, 
+      period: 'monthly' 
+    });
     setEditingCategory(null);
     setEditValue('');
   };
@@ -47,7 +54,7 @@ export default function Budget() {
             isEditing={editingCategory === status.category}
             editValue={editValue}
             onEditValueChange={setEditValue}
-            onEditStart={() => handleEditStart(status.category)}
+            onEditStart={() => handleEditStart(status.category, status.limit)}
             onEditConfirm={() => handleEditConfirm(status.category)}
           />
         ))}

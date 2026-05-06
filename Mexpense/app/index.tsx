@@ -115,7 +115,7 @@ const styles = StyleSheet.create({
   },
   featuresList: { gap: Spacing.md },
   featureItem: { flexDirection: 'row', alignItems: 'center', gap: Spacing.sm },
-  featureText: { ...Typography.bodyMedium, color: Colors.white + 'B3', fontWeight: '500' },
+  featureText: { ...Typography.bodyMedium, color: Colors.white + 'B3', fontWeight: '500' as const },
   footer: { alignItems: 'center', gap: Spacing.md },
   primaryButton: {
     width: '100%',
@@ -132,6 +132,6 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.3,
     shadowRadius: 10,
   },
-  buttonText: { ...Typography.bodyLarge, color: Colors.white, fontWeight: '700' },
+  buttonText: { ...Typography.bodyLarge, color: Colors.white, fontWeight: '700' as const },
   footerNote: { ...Typography.labelSmall, color: Colors.white + '40' },
 });

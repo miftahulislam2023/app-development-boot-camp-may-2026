@@ -258,7 +258,7 @@ const styles = StyleSheet.create({
   },
   submitText: {
     ...Typography.bodyLarge,
-    fontWeight: '700',
+    fontWeight: '700' as const,
     color: Colors.white,
   },
 });

@@ -22,6 +22,7 @@ interface DatabaseContextType {
   transactions: Transaction[];
   budgets: Budget[];
   addTransaction: (transaction: Omit<Transaction, 'id'>) => Promise<void>;
+  updateTransaction: (id: number, transaction: Omit<Transaction, 'id'>) => Promise<void>;
   deleteTransaction: (id: number) => Promise<void>;
   updateBudget: (budget: Omit<Budget, 'id'>) => Promise<void>;
   refreshData: () => Promise<void>;
@@ -85,6 +86,15 @@ export const DatabaseProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     await refreshData();
   };
 
+  const updateTransaction = async (id: number, transaction: Omit<Transaction, 'id'>) => {
+    if (!db) return;
+    await db.runAsync(
+      'UPDATE transactions SET title = ?, amount = ?, category = ?, type = ?, date = ?, note = ? WHERE id = ?',
+      [transaction.title, transaction.amount, transaction.category, transaction.type, transaction.date, transaction.note || '', id]
+    );
+    await refreshData();
+  };
+
   const deleteTransaction = async (id: number) => {
     if (!db) return;
     await db.runAsync('DELETE FROM transactions WHERE id = ?', [id]);
@@ -101,7 +111,7 @@ export const DatabaseProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   };
 
   return (
-    <DatabaseContext.Provider value={{ transactions, budgets, addTransaction, deleteTransaction, updateBudget, refreshData }}>
+    <DatabaseContext.Provider value={{ transactions, budgets, addTransaction, updateTransaction, deleteTransaction, updateBudget, refreshData }}>
       {children}
     </DatabaseContext.Provider>
   );

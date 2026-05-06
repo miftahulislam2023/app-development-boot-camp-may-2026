@@ -66,7 +66,7 @@ export const Typography = {
     lineHeight: 44,
     letterSpacing: -1.08,
   },
-};
+} as const;
 
 export const Radius = {
   sm: 4,

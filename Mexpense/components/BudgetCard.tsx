@@ -78,7 +78,7 @@ export function BudgetCard({
           style={[
             styles.progressFill,
             {
-              width: `${percentage}%`,
+              width: `${percentage}%` as any,
               backgroundColor: isOver ? Colors.expense : Colors.secondary,
             },
           ]}
@@ -89,7 +89,7 @@ export function BudgetCard({
       <View style={styles.footer}>
         <Text style={styles.footerText}>
           Spent:{' '}
-          <Text style={{ color: isOver ? Colors.expense : Colors.primary, fontWeight: '600' }}>
+          <Text style={{ color: isOver ? Colors.expense : Colors.primary, fontWeight: '600' as const }}>
             ${spent.toLocaleString()}
           </Text>
         </Text>
@@ -138,7 +138,7 @@ const styles = StyleSheet.create({
   },
   categoryName: {
     ...Typography.bodyLarge,
-    fontWeight: '600',
+    fontWeight: '600' as const,
     color: Colors.onSurface,
   },
   editRow: {
@@ -188,6 +188,6 @@ const styles = StyleSheet.create({
     color: Colors.onSurfaceVariant,
   },
   footerRight: {
-    fontWeight: '600',
+    fontWeight: '600' as const,
   },
 });

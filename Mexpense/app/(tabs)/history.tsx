@@ -1,5 +1,6 @@
 import React from 'react';
 import { View, Text, StyleSheet, FlatList, SafeAreaView } from 'react-native';
+import { useRouter } from 'expo-router';
 import { Colors, Spacing, Typography } from '../../constants/Theme';
 import { useDatabase } from '../../context/DatabaseContext';
 import { TransactionItem } from '../../components/TransactionItem';
@@ -12,6 +13,7 @@ import { TransactionItem } from '../../components/TransactionItem';
  */
 export default function History() {
   const { transactions, deleteTransaction } = useDatabase();
+  const router = useRouter();
 
   return (
     <SafeAreaView style={styles.container}>
@@ -29,6 +31,7 @@ export default function History() {
             transaction={item}
             showDelete
             onDelete={deleteTransaction}
+            onPress={(t) => router.push({ pathname: '/edit' as any, params: { id: t.id } })}
           />
         )}
         ListEmptyComponent={

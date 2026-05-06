@@ -54,8 +54,11 @@ export default function Dashboard() {
           </View>
         ) : (
           recentTransactions.map(item => (
-            // TransactionItem — Presentational, no delete on dashboard
-            <TransactionItem key={item.id} transaction={item} />
+            <TransactionItem 
+              key={item.id} 
+              transaction={item} 
+              onPress={(t) => router.push({ pathname: '/edit' as any, params: { id: t.id } })}
+            />
           ))
         )}
       </ScrollView>

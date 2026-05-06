@@ -72,6 +72,6 @@ const styles = StyleSheet.create({
     borderBottomWidth: 1,
     borderBottomColor: Colors.surfaceContainer,
   },
-  headerTitle: { ...Typography.bodyLarge, fontWeight: '700', color: Colors.primary },
+  headerTitle: { ...Typography.bodyLarge, fontWeight: '700' as const, color: Colors.primary },
   backButton: { padding: Spacing.xs },
 });

@@ -15,6 +15,7 @@ interface Transaction {
 interface TransactionItemProps {
   transaction: Transaction;
   onDelete?: (id: number) => void;
+  onPress?: (transaction: Transaction) => void;
   showDelete?: boolean;
 }
 
@@ -24,13 +25,17 @@ interface TransactionItemProps {
  * Knows nothing about the database. Receives pure data via props.
  * Used in both the Dashboard (home.tsx) and History (history.tsx) screens.
  */
-export function TransactionItem({ transaction, onDelete, showDelete = false }: TransactionItemProps) {
+export function TransactionItem({ transaction, onDelete, onPress, showDelete = false }: TransactionItemProps) {
   const isIncome = transaction.type === 'income';
   const iconColor = isIncome ? Colors.income : Colors.expense;
   const bgColor = isIncome ? Colors.income + '15' : Colors.expense + '15';
 
   return (
-    <View style={styles.container}>
+    <TouchableOpacity 
+      style={styles.container} 
+      onPress={() => onPress?.(transaction)}
+      activeOpacity={0.7}
+    >
       <View style={[styles.icon, { backgroundColor: bgColor }]}>
         <Ionicons
           name={isIncome ? 'cash-outline' : 'cart-outline'}
@@ -60,7 +65,7 @@ export function TransactionItem({ transaction, onDelete, showDelete = false }: T
           </TouchableOpacity>
         )}
       </View>
-    </View>
+    </TouchableOpacity>
   );
 }
 
@@ -86,7 +91,7 @@ const styles = StyleSheet.create({
   },
   title: {
     ...Typography.bodyLarge,
-    fontWeight: '600',
+    fontWeight: '600' as const,
     color: Colors.onSurface,
   },
   meta: {
@@ -99,7 +104,7 @@ const styles = StyleSheet.create({
   },
   amount: {
     ...Typography.bodyLarge,
-    fontWeight: '700',
+    fontWeight: '700' as const,
   },
   deleteBtn: {
     marginTop: 4,

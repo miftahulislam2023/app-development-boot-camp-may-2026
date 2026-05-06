@@ -47,7 +47,7 @@ export default function Stats() {
                   <Text style={styles.categoryValue}>${item.value.toLocaleString()}</Text>
                 </View>
                 <View style={styles.barContainer}>
-                  <View style={[styles.barFill, { width: `${percentage}%`, backgroundColor: Colors.secondary }]} />
+                  <View style={[styles.barFill, { width: `${percentage}%` as any, backgroundColor: Colors.secondary }]} />
                   <Text style={styles.percentageText}>{percentage}%</Text>
                 </View>
               </View>
@@ -115,12 +115,12 @@ const styles = StyleSheet.create({
   },
   categoryName: {
     ...Typography.bodyMedium,
-    fontWeight: '600',
+    fontWeight: '600' as const,
     color: Colors.onSurface,
   },
   categoryValue: {
     ...Typography.bodyMedium,
-    fontWeight: '700',
+    fontWeight: '700' as const,
     color: Colors.primary,
   },
   barContainer: {
