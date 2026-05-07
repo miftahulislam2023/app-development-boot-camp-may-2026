@@ -7,13 +7,11 @@ final transactionProvider =
     StateNotifierProvider<TransactionNotifier, TransactionState>((ref) {
   final add = ref.read(addTransactionProvider);
   final get = ref.read(getTransactionsProvider);
-  final update = ref.read(updateTransactionProvider);
   final delete = ref.read(deleteTransactionProvider);
 
   return TransactionNotifier(
     addTransactionUseCase: add,
     getTransactionsUseCase: get,
-    updateTransactionUseCase: update,
     deleteTransactionUseCase: delete,
   );
 });
