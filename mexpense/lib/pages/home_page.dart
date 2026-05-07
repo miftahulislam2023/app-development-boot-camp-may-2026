@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:mexpense/addExpense/add_expense_sheet.dart';
+import 'package:mexpense/expenseList/expense_db.dart';
 import 'package:mexpense/expenceCategory/has_expense.dart';
+import 'package:mexpense/addExpense/add_expense_sheet.dart';
 import 'package:mexpense/expenceCategory/no_expense_design.dart';
 import 'package:mexpense/expenceCategory/category_item_tile.dart';
 
@@ -9,7 +10,7 @@ class HomePage extends StatelessWidget {
 
     @override
     Widget build(BuildContext context) {
-        final List expenses = [1,2,3,];
+        final List expenses = ExpenseDB.expenses;
 
         return Scaffold(
             backgroundColor: Colors.white,
@@ -132,7 +133,7 @@ class HomePage extends StatelessWidget {
                             ),
                         ),
 
-                        // Empty State (No Expenses Yet)
+                        // Has Expense or Not
                         Expanded(
                             child: expenses.isEmpty ? NoExpense() : HasExpense(),
                         ),
@@ -152,6 +153,7 @@ class HomePage extends StatelessWidget {
         );
     }
 
+    // Add Expense Sheet after clicking "+" Icon
     void _showAddExpenseSheet(BuildContext context) {
         showModalBottomSheet(
             context: context,
