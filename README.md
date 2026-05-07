@@ -1,1 +1,3 @@
-# app-development-boot-camp-may-2026
+# MExpense App
+
+Simple expense tracking app for bootcamp.
