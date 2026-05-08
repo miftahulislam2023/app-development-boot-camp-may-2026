@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mexpense/features/expense/domain/expense.dart';
 import 'package:mexpense/features/expense/presentation/bloc/expense_bloc.dart';
 import 'package:mexpense/features/expense/presentation/bloc/expense_event.dart';
+import 'package:mexpense/features/expense/presentation/bloc/expense_state.dart';
 import 'package:mexpense/features/expense/presentation/widgets/primary_button.dart';
 
 class AddExpenseScreen extends StatefulWidget {
@@ -76,11 +77,32 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
                   return;
                 }
 
+                final expenseAmount = double.tryParse(amountController.text) ?? 0;
+                final currentExpenses = context.read<ExpenseBloc>().state;
+                double totalSpent = 0;
+                double totalIncome = 0;
+                if (currentExpenses is ExpenseLoaded) {
+                  for (var e in currentExpenses.allExpenses) {
+                    totalSpent += e.amount;
+                  }
+                  totalIncome = currentExpenses.totalIncome;
+                }
+                final remainingBalance = totalIncome - totalSpent;
+
+                if (expenseAmount > remainingBalance) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(
+                      content: Text("Expense amount exceeds remaining balance: \$${remainingBalance.toStringAsFixed(2)}"),
+                    ),
+                  );
+                  return;
+                }
+
                 context.read<ExpenseBloc>().add(
                   AddExpenseEvent(
                     Expense(
                       title: titleController.text,
-                      amount: double.tryParse(amountController.text) ?? 0,
+                      amount: expenseAmount,
                       category: selectedCategory,
                     ),
                   ),

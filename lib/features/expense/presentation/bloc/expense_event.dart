@@ -14,3 +14,14 @@ class FilterExpenseEvent extends ExpenseEvent{
 
   FilterExpenseEvent(this.category);
 }
+
+class AddTotalIncomeEvent extends ExpenseEvent{
+  final double totalIncome;
+  AddTotalIncomeEvent(this.totalIncome);
+}
+
+class SetBudgetEvent extends ExpenseEvent {
+  final String category;
+  final double amount;
+  SetBudgetEvent(this.category, this.amount);
+}

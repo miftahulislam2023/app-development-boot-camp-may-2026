@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mexpense/features/expense/presentation/bloc/expense_bloc.dart';
 import 'package:mexpense/features/expense/presentation/bloc/expense_state.dart';
 import 'package:mexpense/features/expense/presentation/screens/add_expense_screen.dart';
+import 'package:mexpense/features/expense/presentation/screens/add_total_income.dart';
 import 'package:mexpense/features/expense/presentation/widgets/transaction_item.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -27,55 +28,72 @@ class HomeScreen extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               //Greetings
-              Text(
-                "Hello Miftah.",
-                style: Theme.of(context).textTheme.headlineLarge,
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    "Hello Miftah.",
+                    style: Theme.of(context).textTheme.headlineLarge,
+                  ),
+
+                  ElevatedButton(
+                    onPressed: () {
+                      //showModalBottomSheet code
+                      showModalBottomSheet(
+                        context: context,
+                        builder: (BuildContext context) {
+                          return const AddTotalIncome();
+                        },
+                      );
+
+                      //show bottom modal sheet code ends
+                    },
+                    child: const Text("Add total income"),
+                  ),
+                ],
               ),
               const SizedBox(height: 20),
               //Balance Card
-         BlocBuilder<ExpenseBloc, ExpenseState>(
-  builder: (context, state) {
-    double totalBalance = 2450; // starting balance
+              BlocBuilder<ExpenseBloc, ExpenseState>(
+                builder: (context, state) {
+                  double totalBalance = context.watch<ExpenseBloc>().totalIncome; // starting balance
 
-    if (state is ExpenseLoaded) {
-      for (var e in state.allExpenses) {
-        totalBalance -= e.amount;
-      }
-    }
+                  if (state is ExpenseLoaded) {
+                    for (var e in state.allExpenses) {
+                      totalBalance -= e.amount;
+                    }
+                  }
 
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(20),
-        gradient: const LinearGradient(
-          colors: [
-            Color(0xFF2563EB),
-            Color(0xFF1D4ED8),
-          ],
-        ),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const Text(
-            "Total Balance",
-            style: TextStyle(color: Colors.white70),
-          ),
-          const SizedBox(height: 8),
-          Text(
-            "\$${totalBalance.toStringAsFixed(2)}",
-            style: const TextStyle(
-              color: Colors.white,
-              fontSize: 28,
-              fontWeight: FontWeight.bold,
-            ),
-          ),
-        ],
-      ),
-    );
-  },
-),
+                  return Container(
+                    width: double.infinity,
+                    padding: const EdgeInsets.all(20),
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(20),
+                      gradient: const LinearGradient(
+                        colors: [Color(0xFF2563EB), Color(0xFF1D4ED8)],
+                      ),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Text(
+                          "Total Balance",
+                          style: TextStyle(color: Colors.white70),
+                        ),
+                        const SizedBox(height: 8),
+                        Text(
+                          "\$${totalBalance.toStringAsFixed(2)}",
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 28,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ],
+                    ),
+                  );
+                },
+              ),
 
               const SizedBox(height: 20),
 

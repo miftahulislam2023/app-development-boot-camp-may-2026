@@ -36,9 +36,9 @@ class BudgetScreen extends StatelessWidget {
                     style: Theme.of(context).textTheme.headlineLarge,
                   ),
                   const SizedBox(height: 20),
-                  _buildBudgetItem("Food", food, 500),
-                  _buildBudgetItem("Transport", transport, 300),
-                  _buildBudgetItem("Shopping", shopping, 400),
+                  _buildBudgetItem("Food", food, state.budgets["Food"] ?? 500),
+                  _buildBudgetItem("Transport", transport, state.budgets["Transport"] ?? 300),
+                  _buildBudgetItem("Shopping", shopping, state.budgets["Shopping"] ?? 400),
                 ],
               );
             }

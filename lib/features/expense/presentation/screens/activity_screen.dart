@@ -10,7 +10,7 @@ class ActivityScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final categories = ["All", "food", "transport", "shopping"];
+    final categories = ["All", "Food", "Transport", "Shopping"];
 
     return SafeArea(
       child: Padding(
@@ -23,26 +23,29 @@ class ActivityScreen extends StatelessWidget {
             const SizedBox(height: 16),
 
             //Filter Chips
-           SizedBox(
-              height: 40,
-              child: ListView.separated(
-                scrollDirection: Axis.horizontal,
-                separatorBuilder: (_, _) => const SizedBox(width: 8),
-                itemCount: categories.length,
-                itemBuilder: (context, index) {
-                  return ChoiceChip(
-                    label: Text(categories[index]),
-                    selected:
-                        context.watch<ExpenseBloc>().selectedCategory ==
-                        categories[index],
-                    onSelected: (value) {
-                      context.read<ExpenseBloc>().add(
-                        FilterExpenseEvent(categories[index]),
+            BlocBuilder<ExpenseBloc, ExpenseState>(
+              builder: (context, state) {
+                return SizedBox(
+                  height: 40,
+                  child: ListView.separated(
+                    scrollDirection: Axis.horizontal,
+                    separatorBuilder: (_, _) => const SizedBox(width: 8),
+                    itemCount: categories.length,
+                    itemBuilder: (context, index) {
+                      return ChoiceChip(
+                        label: Text(categories[index]),
+                        selected: context.read<ExpenseBloc>().selectedCategory ==
+                            categories[index],
+                        onSelected: (value) {
+                          context.read<ExpenseBloc>().add(
+                            FilterExpenseEvent(categories[index]),
+                          );
+                        },
                       );
                     },
-                  );
-                },
-              ),
+                  ),
+                );
+              },
             ),
             //Transaction lists.
             const SizedBox(height: 20),
