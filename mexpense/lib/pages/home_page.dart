@@ -70,26 +70,35 @@ class HomePage extends StatelessWidget {
                                 children: [
                                     Column(
                                         crossAxisAlignment: CrossAxisAlignment.start,
-                                        children: const [
-                                            Text(
+                                        children: [
+                                            const Text(
                                                 "Total Expense",
                                                 style: TextStyle(color: Colors.white70),
                                             ),
                                         
-                                            SizedBox(height: 8),
-                                        
-                                            Text(
-                                                "\$0.00",
-                                                style: TextStyle(
-                                                    fontSize: 26,
-                                                    fontWeight: FontWeight.bold,
-                                                    color: Colors.white,
-                                                ),
+                                            const SizedBox(height: 8),
+
+                                            // Total Expense Banner
+                                            ValueListenableBuilder(
+                                                valueListenable: ExpenseDB.myBox.listenable(),
+
+                                                builder: (context, box, child) {
+                                                    final totalExpense = ExpenseDB.calculateTotalExpense();
+                                                    return Text(
+                                                        "\$${totalExpense.toStringAsFixed(2)}",
+
+                                                        style: const TextStyle(
+                                                            fontSize: 26,
+                                                            fontWeight: FontWeight.bold,
+                                                            color: Colors.white,
+                                                        ),
+                                                    );
+                                                },
                                             ),
                                         
-                                            SizedBox(height: 6),
+                                            const SizedBox(height: 6),
                                         
-                                            Text(
+                                            const Text(
                                                 "May 2025",
                                                 style: TextStyle(color: Colors.white70),
                                             ),

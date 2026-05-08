@@ -26,4 +26,16 @@ class ExpenseDB {
     static void deleteExpense(int index) {
         myBox.deleteAt(index);
     }
+
+    static double calculateTotalExpense() {
+        double total = 0;
+
+        final expenses = getExpenses();
+
+        for (var expense in expenses) {
+            total += expense['amount'];
+        }
+
+        return total;
+    }
 }
