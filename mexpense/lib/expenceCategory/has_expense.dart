@@ -34,14 +34,72 @@ class HasExpense extends StatelessWidget {
                             itemCount: expenses.length,
                                 itemBuilder: (context, index) {
                                     final expense = expenses[index];
-                                    return SingleExpenseTile(
-                                        category: expense['category'],
-                                        title: expense['title'],
-                                        amount: "\$${expense['amount']}",
-                                        date: expense['date'],
+                                    return Dismissible(
+                                        key: Key(index.toString()),
+                                        direction: DismissDirection.endToStart,
+                                        background: Container(
+                                            alignment: Alignment.centerRight,
+                                            padding: const EdgeInsets.only(right: 20),
+                                            margin: const EdgeInsets.only(bottom: 12),
+                                            
+                                            decoration: BoxDecoration(
+                                                color: Colors.red,
+                                                borderRadius: BorderRadius.circular(15),
+                                            ),
+                                            
+                                            child: const Icon(
+                                                Icons.delete,
+                                                color: Colors.white,
+                                            ),
+                                        ),
 
-                                        color: getCategoryColor(expense['category']),
-                                        icon: getCategoryIcon(expense['category']),
+                                        confirmDismiss: (direction) async {
+                                            return await showDialog(
+                                                context: context,
+                                                builder: (context) {
+                                                    return AlertDialog(
+                                                        backgroundColor: Colors.white,
+                                                        title: const Text("Delete Expense"),
+                                                        content: const Text("Are you sure you want to delete this expense?"),
+
+                                                        actions: [
+                                                            TextButton(
+                                                                onPressed: () {
+                                                                    Navigator.pop(context, false);
+                                                                },
+                                                                child: const Text("Cancel"),
+                                                            ),
+
+                                                            TextButton(
+                                                                onPressed: () {
+                                                                    Navigator.pop(context, true);
+                                                                },
+                                                                child: const Text("Delete", style: TextStyle(color: Colors.red)),
+                                                            ),
+                                                        ],
+                                                    );
+                                                },
+                                            );
+                                        },
+
+                                        onDismissed: (direction) {
+                                            ExpenseDB.deleteExpense(index);
+                                            ScaffoldMessenger.of(context).showSnackBar(
+                                                const SnackBar(
+                                                    content: Text("Expense deleted"),
+                                                ),
+                                            );
+                                        },
+
+                                        child: SingleExpenseTile(
+                                            category: expense['category'],
+                                            title: expense['title'],
+                                            amount: "\$${expense['amount']}",
+                                            date: expense['date'],
+
+                                            color: getCategoryColor(expense['category']),
+                                            icon: getCategoryIcon(expense['category']),
+                                        ),
                                     );
                                 },
                             ),
