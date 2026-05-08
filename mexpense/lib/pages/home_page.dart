@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:hive_flutter/hive_flutter.dart';
 import 'package:mexpense/expenseList/expense_db.dart';
 import 'package:mexpense/expenceCategory/has_expense.dart';
 import 'package:mexpense/addExpense/add_expense_sheet.dart';
@@ -10,7 +11,7 @@ class HomePage extends StatelessWidget {
 
     @override
     Widget build(BuildContext context) {
-        final List expenses = ExpenseDB.expenses;
+        // final expenses = ExpenseDB.getExpenses();
 
         return Scaffold(
             backgroundColor: Colors.white,
@@ -135,7 +136,13 @@ class HomePage extends StatelessWidget {
 
                         // Has Expense or Not
                         Expanded(
-                            child: expenses.isEmpty ? NoExpense() : HasExpense(),
+                            child: ValueListenableBuilder(
+                                valueListenable: ExpenseDB.myBox.listenable(),
+                                builder: (context, box, child) {
+                                    final expenses = ExpenseDB.getExpenses();
+                                    return expenses.isEmpty ? NoExpense() : const HasExpense();
+                                },
+                            ),
                         ),
                     ],
                 ),

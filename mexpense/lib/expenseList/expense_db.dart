@@ -1,23 +1,27 @@
-import 'package:flutter/material.dart';
+import 'package:hive/hive.dart';
 
 class ExpenseDB {
-    static List<Map<String, dynamic>> expenses = [
-        {
-            "category": "Food",
-            "title": "Food & Drinks",
-            "amount": 18.50,
-            "date": "May 6, 2025",
-            "color": Colors.red,
-            "icon": Icons.restaurant,
-        },
+    static final myBox = Hive.box('myBox');
 
-        {
-            "category": "Transport",
-            "title": "Transport",
-            "amount": 12.00,
-            "date": "May 5, 2025",
-            "color": Colors.brown,
-            "icon": Icons.directions_bus,
-        },
-    ];
+    // Get all expenses
+    static List getExpenses() {
+        return myBox.values.toList();
+    }
+
+    // Add expense
+    static void addExpense({
+        required String category,
+        required String title,
+        required double amount,
+        required String date,
+        required String notes,
+    }) {
+        myBox.add({
+            "category": category,
+            "title": title,
+            "amount": amount,
+            "date": date,
+            "notes": notes,
+        });
+    }
 }

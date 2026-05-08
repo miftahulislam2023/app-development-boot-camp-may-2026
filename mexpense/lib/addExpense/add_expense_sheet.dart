@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mexpense/expenseList/expense_db.dart';
 
 class AddExpenseSheet extends StatefulWidget {
     const AddExpenseSheet({super.key});
@@ -47,13 +48,13 @@ class _AddExpenseSheetState extends State<AddExpenseSheet> {
                                 height: 4,
                                 margin: const EdgeInsets.only(bottom: 20),
                                 decoration: BoxDecoration(
-                                color: Colors.grey[300],
-                                borderRadius: BorderRadius.circular(2),
+                                    color: Colors.grey[300],
+                                    borderRadius: BorderRadius.circular(2),
                                 ),
                             ),
                         ),
                 
-                        // Title
+                        // Add Expense Title
                         const Text(
                             'Add Expense',
                             style: TextStyle(
@@ -69,7 +70,7 @@ class _AddExpenseSheetState extends State<AddExpenseSheet> {
                             child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                    // Title Field
+                                    // Title Label
                                     const Text(
                                         'Title',
                                         style: TextStyle(
@@ -80,6 +81,7 @@ class _AddExpenseSheetState extends State<AddExpenseSheet> {
                             
                                     const SizedBox(height: 8),
                                     
+                                    // Expense Title Textfield
                                     TextFormField(
                                         decoration: InputDecoration(
                                             hintText: 'e.g. Lunch, Bus, Groceries',
@@ -103,7 +105,7 @@ class _AddExpenseSheetState extends State<AddExpenseSheet> {
                             
                                     const SizedBox(height: 16),
                             
-                                    // Amount Field
+                                    // Amount Label
                                     const Text(
                                         'Amount',
                                         style: TextStyle(
@@ -114,6 +116,7 @@ class _AddExpenseSheetState extends State<AddExpenseSheet> {
                                     
                                     const SizedBox(height: 8),
                                     
+                                    // Amount Input Textfield
                                     TextFormField(
                                         decoration: InputDecoration(
                                             prefixText: '\$ ',
@@ -138,7 +141,7 @@ class _AddExpenseSheetState extends State<AddExpenseSheet> {
                                 
                                     const SizedBox(height: 16),
                             
-                                    // Date Field
+                                    // Date Label
                                     const Text(
                                         'Date',
                                         style: TextStyle(
@@ -149,6 +152,7 @@ class _AddExpenseSheetState extends State<AddExpenseSheet> {
                                 
                                     const SizedBox(height: 8),
                                     
+                                    // Date Selector
                                     GestureDetector(
                                         onTap: () async {
                                             final DateTime? picked = await showDatePicker(
@@ -189,7 +193,7 @@ class _AddExpenseSheetState extends State<AddExpenseSheet> {
                             
                                     const SizedBox(height: 16),
                             
-                                    // Category Field
+                                    // Category Label
                                     const Text(
                                         'Category',
                                         style: TextStyle(
@@ -200,6 +204,7 @@ class _AddExpenseSheetState extends State<AddExpenseSheet> {
                             
                                     const SizedBox(height: 8),
                                     
+                                    // Category Type
                                     Container(
                                         padding: const EdgeInsets.symmetric(horizontal: 8),
                                         
@@ -233,7 +238,7 @@ class _AddExpenseSheetState extends State<AddExpenseSheet> {
                             
                                     const SizedBox(height: 16),
                             
-                                    // Notes Field (Optional)
+                                    // Notes Label
                                     const Text(
                                         'Notes (Optional)',
                                         style: TextStyle(
@@ -244,6 +249,8 @@ class _AddExpenseSheetState extends State<AddExpenseSheet> {
                                 
                                     const SizedBox(height: 8),
                                     
+
+                                    // Note Textfield
                                     TextFormField(
                                         decoration: InputDecoration(
                                             hintText: 'Add a note...',
@@ -310,20 +317,22 @@ class _AddExpenseSheetState extends State<AddExpenseSheet> {
         return months[month - 1];
     }
     
+    // Save method
     void _saveExpense() {
-        // Add your save logic here
-        print('Title: $_title');
-        print('Amount: $_amount');
-        print('Date: $_selectedDate');
-        print('Category: $_selectedCategory');
-        print('Notes: $_notes');
-        
-        // Close the bottom sheet
+        ExpenseDB.addExpense(
+            category: _selectedCategory,
+            title: _title,
+            amount: double.parse(_amount),
+            date: _formatDate(_selectedDate),
+            notes: _notes,
+        );
+
         Navigator.pop(context);
-        
-        // Show success message
+
         ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('Expense saved successfully!')),
+            const SnackBar(
+                content: Text('Expense saved successfully!'),
+            ),
         );
     }
 }
