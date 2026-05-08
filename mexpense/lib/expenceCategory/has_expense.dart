@@ -94,7 +94,7 @@ class HasExpense extends StatelessWidget {
                                         child: SingleExpenseTile(
                                             category: expense['category'],
                                             title: expense['title'],
-                                            amount: "\$${expense['amount']}",
+                                            amount: "৳${expense['amount']}",
                                             date: expense['date'],
 
                                             color: getCategoryColor(expense['category']),

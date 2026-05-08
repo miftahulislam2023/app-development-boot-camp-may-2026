@@ -119,7 +119,7 @@ class _AddExpenseSheetState extends State<AddExpenseSheet> {
                                     // Amount Input Textfield
                                     TextFormField(
                                         decoration: InputDecoration(
-                                            prefixText: '\$ ',
+                                            prefixText: '৳ ',
                                             hintText: '0.00',
                                             border: OutlineInputBorder(
                                                 borderRadius: BorderRadius.circular(12),

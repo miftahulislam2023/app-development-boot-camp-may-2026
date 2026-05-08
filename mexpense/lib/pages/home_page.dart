@@ -85,7 +85,7 @@ class HomePage extends StatelessWidget {
                                                 builder: (context, box, child) {
                                                     final totalExpense = ExpenseDB.calculateTotalExpense();
                                                     return Text(
-                                                        "\$${totalExpense.toStringAsFixed(2)}",
+                                                        "৳${totalExpense.toStringAsFixed(2)}",
 
                                                         style: const TextStyle(
                                                             fontSize: 26,
