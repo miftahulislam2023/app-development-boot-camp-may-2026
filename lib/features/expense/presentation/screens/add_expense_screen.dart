@@ -18,6 +18,14 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
   String selectedCategory = "Food";
 
   final categories = ["Food", "Transport", "Shopping"];
+
+  @override
+  void dispose() {
+    titleController.dispose();
+    amountController.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -57,6 +65,17 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
               onPressed: () {
                 //print(titleController.text);
                 //print(amountController.text);
+
+                if (titleController.text.isEmpty ||
+                    amountController.text.isEmpty) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(
+                      content: Text("Please fill all the fields."),
+                    ),
+                  );
+                  return;
+                }
+
                 context.read<ExpenseBloc>().add(
                   AddExpenseEvent(
                     Expense(
@@ -69,6 +88,7 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
 
                 titleController.clear();
                 amountController.clear();
+                Navigator.pop(context);
               },
             ),
           ],

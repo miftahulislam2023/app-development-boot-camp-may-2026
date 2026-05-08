@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:mexpense/features/expense/presentation/screens/activity_screen.dart';
+import 'package:mexpense/features/expense/presentation/screens/budget_screen.dart';
 import 'package:mexpense/features/expense/presentation/screens/home_screen.dart';
+import 'package:mexpense/features/expense/presentation/screens/settings_screen.dart';
 
 class MainScreen extends StatefulWidget {
   const MainScreen({super.key});
@@ -16,8 +17,8 @@ class _MainScreenState extends State<MainScreen> {
   List<Widget> screens = [
     const HomeScreen(),
     const ActivityScreen(),
-    const Center(child: Text("Budget")),
-    const Center(child: Text("Settings")),
+    const BudgetScreen(),
+    const SettingsScreen(),
   ];
   void onTapItem(int value) {
     setState(() {

@@ -9,18 +9,22 @@ class ExpenseBloc extends Bloc<ExpenseEvent, ExpenseState> {
   String selectedCategory = "All";
   final box = Hive.box("expenseBox");
 
-  ExpenseBloc() : super(ExpenseInitial()) {
-    for (var item in box.values) {
-      _allExpenses.add(
-        Expense(
-          title: item['title'],
-          category: item['category'],
-          amount: item['amount'],
-        ),
-      );
-    }
+  ExpenseBloc() : super(ExpenseLoaded(allExpenses: [], filteredExpenses: [])) {
+    on<LoadExpensesEvent>((event, emit) {
+      _allExpenses.clear();
 
-    emit(_getFilteredState());
+      for (var item in box.values) {
+        _allExpenses.add(
+          Expense(
+            title: item['title'],
+            category: item['category'],
+            amount: item['amount'],
+          ),
+        );
+      }
+
+      emit(_getFilteredState());
+    });
 
     on<AddExpenseEvent>((event, emit) {
       _allExpenses.add(event.expense);
@@ -53,8 +57,8 @@ class ExpenseBloc extends Bloc<ExpenseEvent, ExpenseState> {
     }
 
     return ExpenseLoaded(
-      allExpenses: List.from(_allExpenses),
-      filteredExpenses: filtered,
+      allExpenses: List<Expense>.from(_allExpenses).reversed.toList(),
+      filteredExpenses: filtered.reversed.toList(),
     );
   }
 }

@@ -33,4 +33,12 @@ class AppTheme {
     )
 
   );
+  static final darkTheme = ThemeData(
+    useMaterial3: true,
+    brightness:Brightness.dark,
+    scaffoldBackgroundColor:const Color(0xFF0F172A),
+    colorScheme: const ColorScheme.dark(
+      primary:Color(0xFF2563EB)
+    )
+  );
 }

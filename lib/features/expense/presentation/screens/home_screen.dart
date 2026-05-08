@@ -28,39 +28,54 @@ class HomeScreen extends StatelessWidget {
             children: [
               //Greetings
               Text(
-                "Hello Miftah 👋",
+                "Hello Miftah.",
                 style: Theme.of(context).textTheme.headlineLarge,
               ),
               const SizedBox(height: 20),
               //Balance Card
-              Container(
-                width: double.infinity,
-                padding: const EdgeInsets.all(20),
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(20),
-                  gradient: const LinearGradient(
-                    colors: [Color(0xFF2563EB), Color(0xFF1D4ED8)],
-                  ),
-                ),
-                child: const Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      "Total Balance",
-                      style: TextStyle(color: Colors.white70),
-                    ),
-                    SizedBox(height: 8),
-                    Text(
-                      "\$2,400",
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 28,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
+         BlocBuilder<ExpenseBloc, ExpenseState>(
+  builder: (context, state) {
+    double totalBalance = 2450; // starting balance
+
+    if (state is ExpenseLoaded) {
+      for (var e in state.allExpenses) {
+        totalBalance -= e.amount;
+      }
+    }
+
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(20),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(20),
+        gradient: const LinearGradient(
+          colors: [
+            Color(0xFF2563EB),
+            Color(0xFF1D4ED8),
+          ],
+        ),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Text(
+            "Total Balance",
+            style: TextStyle(color: Colors.white70),
+          ),
+          const SizedBox(height: 8),
+          Text(
+            "\$${totalBalance.toStringAsFixed(2)}",
+            style: const TextStyle(
+              color: Colors.white,
+              fontSize: 28,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+        ],
+      ),
+    );
+  },
+),
 
               const SizedBox(height: 20),
 
@@ -73,6 +88,9 @@ class HomeScreen extends StatelessWidget {
                 child: BlocBuilder<ExpenseBloc, ExpenseState>(
                   builder: (context, state) {
                     if (state is ExpenseLoaded) {
+                      if (state.allExpenses.isEmpty) {
+                        return const Center(child: Text("No Expenses Yet"));
+                      }
                       return ListView.builder(
                         itemCount: state.allExpenses.length,
                         itemBuilder: (context, index) {
@@ -81,7 +99,7 @@ class HomeScreen extends StatelessWidget {
                           return TransactionItem(
                             title: item.title,
                             category: item.category,
-                            amount: "-\$${item.amount.toString()}",
+                            amount: "-\$${item.amount.toStringAsFixed(2)}",
                           );
                         },
                       );
