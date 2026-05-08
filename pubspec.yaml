@@ -1,0 +1,31 @@
+name: mexpense
+description: "A new Flutter project."
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.10.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  cupertino_icons: ^1.0.8
+  get: ^4.7.3
+  flutter_svg: ^2.2.4
+  firebase_auth: ^6.4.0
+  firebase_core: ^4.7.0
+  google_sign_in: ^6.2.1
+  cloud_firestore: ^6.3.0
+  intl: ^0.20.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assetes/icon/
