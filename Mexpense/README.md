@@ -38,6 +38,12 @@ Scan the QR code with **Expo Go** or press `i` for iOS simulator / `a` for Andro
 
 ---
 
+## 🏠 Home Screen Snapshot
+
+![Home Screen](assets/Home.jpeg)
+
+---
+
 ## 🗂️ Project Structure
 
 ```
@@ -113,37 +119,6 @@ This project follows a **layered architecture** with a strict separation of conc
 > **Screens are thin.** They fetch data via hooks, render presentational components, and handle navigation. Zero business logic lives in a screen file.
 
 ---
-
-## 🎨 Design System
-
-All visual tokens are defined in `constants/Theme.ts` and derived from the MExpense Stitch design system.
-
-### Color Palette
-
-| Token | Value | Usage |
-|---|---|---|
-| `primary` | `#0F172A` | Deep Navy — backgrounds, headings |
-| `secondary` | `#0D9488` | Teal — interactive elements, accents |
-| `income` | `#10B981` | Emerald — income amounts |
-| `expense` | `#F43F5E` | Coral — expense amounts, alerts |
-| `background` | `#F8F9FF` | App background |
-| `surface` | `#FFFFFF` | Cards, sheets |
-
-### Typography Scale
-
-| Style | Font | Size | Weight |
-|---|---|---|---|
-| `displayLarge` | Manrope | 32px | 700 |
-| `displayMedium` | Manrope | 24px | 700 |
-| `bodyLarge` | Manrope | 18px | 500 |
-| `bodyMedium` | Manrope | 16px | 400 |
-| `labelMedium` | Public Sans | 14px | 600 |
-| `labelSmall` | Public Sans | 12px | 500 |
-| `numberXL` | Manrope | 36px | 800 |
-
-### Spacing System
-
-Based on a 4px baseline grid: `xs(4)` → `sm(8)` → `md(16)` → `lg(24)` → `xl(32)`
 
 ---
 
